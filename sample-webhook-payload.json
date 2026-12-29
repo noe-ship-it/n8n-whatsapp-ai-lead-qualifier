@@ -1,0 +1,38 @@
+{
+  "entry": [
+    {
+      "id": "WHATSAPP_BUSINESS_ACCOUNT_ID",
+      "changes": [
+        {
+          "field": "messages",
+          "value": {
+            "messaging_product": "whatsapp",
+            "metadata": {
+              "display_phone_number": "15550199999",
+              "phone_number_id": "123456789012345"
+            },
+            "contacts": [
+              {
+                "profile": {
+                  "name": "Alex Rivera"
+                },
+                "wa_id": "15551234567"
+              }
+            ],
+            "messages": [
+              {
+                "from": "15551234567",
+                "id": "wamid.HBgLMTU1NTEyMzQ1NjcVAgARGBI5",
+                "timestamp": "1735480000",
+                "type": "text",
+                "text": {
+                  "body": "Hi! We run a 6-person agency and want to automate our client onboarding and WhatsApp inquiries this month. What are your pricing options?"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
