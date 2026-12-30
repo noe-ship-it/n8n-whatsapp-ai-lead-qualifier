@@ -3,16 +3,16 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Quick Start — WhatsApp AI Lead Qualifier\n1. Set Meta WhatsApp Cloud API Webhook URL to this Webhook node.\n2. Add your `GEMINI_API_KEY` and `WHATSAPP_TOKEN` in n8n Environment Variables (or HTTP Header Auth).\n3. Connect your Google Sheets credential and paste your CRM Sheet ID.\n4. Activate workflow — incoming WhatsApp leads are scored (HOT/WARM/COLD), logged to Sheets, and replied to automatically.",
-        "height": 220,
-        "width": 440,
+        "content": "## Overview — WhatsApp AI Lead Qualifier & Google Sheets CRM\nThis free n8n workflow turns your Meta WhatsApp Business Cloud API into a twenty-four-seven AI lead qualification assistant powered by Google Gemini 2.5 Flash. Every incoming text inquiry is automatically extracted, scored as HOT, WARM, or COLD in strict JSON mode, logged cleanly into a Google Sheets CRM tab, and answered immediately with a concise, friendly qualifying question.\n\n## Who Is This For?\nAgencies, freelancers, local service businesses, and founders who lose inbound WhatsApp leads after hours and want instant qualification and CRM logging without paying monthly SaaS fees.\n\n## Step-by-Step Setup Instructions\n1. Copy the Webhook URL from the WhatsApp Incoming Webhook node and register it in your Meta WhatsApp Business Cloud API dashboard for incoming message events.\n2. Add your free GEMINI_API_KEY (from Google AI Studio) and your Meta WHATSAPP_TOKEN in n8n Environment Variables.\n3. Create a Google Sheet with a Leads tab containing columns: Timestamp, Name, Phone, Score, Intent, Summary, and RawMessage, then connect your Google Sheets OAuth2 credential and paste your Sheet ID.\n4. Activate the workflow and send a test WhatsApp message. Full free repo and sample payload: https://github.com/noe-ship-it/n8n-whatsapp-ai-lead-qualifier — More self-learning workflows: https://sefirah-digital-studio.noe-am.workers.dev.",
+        "height": 380,
+        "width": 1120,
         "color": 4
       },
       "id": "note-setup-01",
       "name": "Setup Instructions",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [160, 80]
+      "position": [100, -60]
     },
     {
       "parameters": {
@@ -25,7 +25,7 @@
       "name": "WhatsApp Incoming Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "position": [220, 360]
+      "position": [140, 520]
     },
     {
       "parameters": {
@@ -35,7 +35,7 @@
       "name": "Extract Message Payload",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [460, 360]
+      "position": [440, 520]
     },
     {
       "parameters": {
@@ -59,7 +59,7 @@
       "name": "Gemini AI Lead Qualifier",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [700, 360]
+      "position": [740, 520]
     },
     {
       "parameters": {
@@ -69,7 +69,7 @@
       "name": "Parse Qualification JSON",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [940, 360]
+      "position": [1040, 520]
     },
     {
       "parameters": {
@@ -102,7 +102,7 @@
       "name": "Log Lead to Google Sheets CRM",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [1180, 260]
+      "position": [1360, 400]
     },
     {
       "parameters": {
@@ -126,56 +126,24 @@
       "name": "Send WhatsApp Reply",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [1180, 460]
+      "position": [1360, 660]
     }
   ],
   "connections": {
     "WhatsApp Incoming Webhook": {
-      "main": [
-        [
-          {
-            "node": "Extract Message Payload",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
+      "main": [[{ "node": "Extract Message Payload", "type": "main", "index": 0 }]]
     },
     "Extract Message Payload": {
-      "main": [
-        [
-          {
-            "node": "Gemini AI Lead Qualifier",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
+      "main": [[{ "node": "Gemini AI Lead Qualifier", "type": "main", "index": 0 }]]
     },
     "Gemini AI Lead Qualifier": {
-      "main": [
-        [
-          {
-            "node": "Parse Qualification JSON",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
+      "main": [[{ "node": "Parse Qualification JSON", "type": "main", "index": 0 }]]
     },
     "Parse Qualification JSON": {
       "main": [
         [
-          {
-            "node": "Log Lead to Google Sheets CRM",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Send WhatsApp Reply",
-            "type": "main",
-            "index": 0
-          }
+          { "node": "Log Lead to Google Sheets CRM", "type": "main", "index": 0 },
+          { "node": "Send WhatsApp Reply", "type": "main", "index": 0 }
         ]
       ]
     }
