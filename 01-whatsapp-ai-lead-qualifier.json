@@ -3,55 +3,67 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## WhatsApp AI Lead Qualifier & CRM\nAutomatically qualify inbound Meta WhatsApp Business leads 24/7 with Google Gemini 2.5 Flash, log them to Google Sheets, and reply in seconds.\n\n### Prerequisites\n- `GEMINI_API_KEY` (free from Google AI Studio)\n- `WHATSAPP_TOKEN` (Meta Cloud API token)\n- Google Sheets OAuth2 credential + a `Leads` tab (`Timestamp, Name, Phone, Score, Intent, Summary, RawMessage`)\n\n### Quick Setup\n1. Set `GEMINI_API_KEY` and `WHATSAPP_TOKEN` in n8n Environment Variables.\n2. Connect Google Sheets and paste your Sheet ID in Step 3.\n3. Point your Meta WhatsApp Webhook to Step 1 and activate.\n\nDocs & sample payload: https://github.com/noe-ship-it/n8n-whatsapp-ai-lead-qualifier",
-        "height": 680,
-        "width": 440,
-        "color": 4
+        "content": "# WhatsApp AI Lead Qualifier & Google Sheets CRM\n\n### How it works\n1. **Receive WhatsApp Lead:** Listens for incoming Meta WhatsApp Business Cloud API text messages via webhook.\n2. **Qualify with Gemini 2.5 Flash:** Scores each lead (`HOT`, `WARM`, or `COLD`) in strict JSON mode, summarizes intent, and drafts a tailored 2-sentence qualifying reply.\n3. **Log & Reply in Parallel:** Appends the scored lead to your Google Sheets CRM and sends the instant reply back on WhatsApp.\n\n### Setup\n- [ ] Add `GEMINI_API_KEY` (free from Google AI Studio) in n8n Environment Variables.\n- [ ] Add `WHATSAPP_TOKEN` (Meta WhatsApp Cloud API token) in n8n Environment Variables.\n- [ ] Create a Google Sheet with a `Leads` tab (`Timestamp, Name, Phone, Score, Intent, Summary, RawMessage`), connect OAuth2, and replace `YOUR_GOOGLE_SHEET_ID`.\n- [ ] Register the Webhook URL in Meta WhatsApp Cloud API and activate.\n\n### Customization\nEdit the Gemini prompt to adjust `HOT`/`WARM`/`COLD` scoring criteria, tone, or CRM columns. Full docs & sample payload: https://github.com/noe-ship-it/n8n-whatsapp-ai-lead-qualifier",
+        "height": 740,
+        "width": 460
       },
-      "id": "note-overview-01",
-      "name": "Sticky Note — Overview & Setup",
+      "id": "note-main-yellow",
+      "name": "Sticky Note — Main Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [-380, 120]
+      "position": [-420, 80]
     },
     {
       "parameters": {
-        "content": "## Step 1: Receive & Extract WhatsApp Lead\n- **WhatsApp Incoming Webhook** listens for POST events from Meta's WhatsApp Business Cloud API.\n- **Extract Message Payload** filters for incoming text messages only (ignoring delivery receipts/status updates) and normalizes `from`, `senderName`, `phoneNumberId`, `messageText`, and ISO `timestamp`.",
-        "height": 240,
-        "width": 560,
-        "color": 5
+        "content": "## 1. Receive & Extract WhatsApp Lead\nCaptures incoming Meta WhatsApp Cloud API webhook events, ignores non-text status updates, and extracts sender name, phone number, message text, and timestamp.",
+        "height": 200,
+        "width": 540,
+        "color": 7
       },
-      "id": "note-step1-01",
-      "name": "Sticky Note — Step 1 Intake",
+      "id": "note-sec1-white",
+      "name": "Sticky Note — Section 1 Intake",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [120, 120]
+      "position": [120, 140]
     },
     {
       "parameters": {
-        "content": "## Step 2: Gemini 2.5 Flash AI Qualification\n- **Gemini AI Lead Qualifier** sends the inquiry to Gemini 2.5 Flash using strict JSON output (`responseMimeType: application/json`) to classify leads as `HOT`, `WARM`, or `COLD`.\n- **Parse Qualification JSON** safely parses the structured JSON with a fallback reply so malformed outputs never break the pipeline.",
-        "height": 240,
-        "width": 560,
-        "color": 6
+        "content": "## 2. Gemini 2.5 Flash AI Scoring\nSends the lead message to Gemini 2.5 Flash in strict JSON mode to classify urgency (`HOT`/`WARM`/`COLD`), then safely parses the response with a fallback reply.",
+        "height": 200,
+        "width": 540,
+        "color": 7
       },
-      "id": "note-step2-01",
-      "name": "Sticky Note — Step 2 AI Scoring",
+      "id": "note-sec2-white",
+      "name": "Sticky Note — Section 2 AI Qualification",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [740, 120]
+      "position": [740, 140]
     },
     {
       "parameters": {
-        "content": "## Step 3: CRM Log & Instant WhatsApp Reply\nRuns two actions in parallel:\n- **Log Lead to Google Sheets CRM** appends the scored lead, intent, summary, and raw message.\n- **Send WhatsApp Reply** sends the tailored 2-sentence qualifying response back to the lead via Meta Graph API.",
-        "height": 240,
-        "width": 440,
+        "content": "## 3. CRM Logging & Instant Reply\nRuns in parallel to append the scored lead into your Google Sheets `Leads` tab and send the tailored qualifying reply back to the prospect on WhatsApp.",
+        "height": 200,
+        "width": 460,
+        "color": 7
+      },
+      "id": "note-sec3-white",
+      "name": "Sticky Note — Section 3 CRM & Reply",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1360, 140]
+    },
+    {
+      "parameters": {
+        "content": "## Important: Credentials Required\nBefore activating, make sure `GEMINI_API_KEY` and `WHATSAPP_TOKEN` are set in n8n Environment Variables and `YOUR_GOOGLE_SHEET_ID` is replaced in the Google Sheets node.",
+        "height": 150,
+        "width": 540,
         "color": 3
       },
-      "id": "note-step3-01",
-      "name": "Sticky Note — Step 3 Actions",
+      "id": "note-warning-red",
+      "name": "Sticky Note — Setup Warning",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [1360, 120]
+      "position": [740, 680]
     },
     {
       "parameters": {
@@ -64,7 +76,7 @@
       "name": "WhatsApp Incoming Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "position": [160, 480]
+      "position": [160, 440]
     },
     {
       "parameters": {
@@ -74,7 +86,7 @@
       "name": "Extract Message Payload",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [440, 480]
+      "position": [440, 440]
     },
     {
       "parameters": {
@@ -98,7 +110,7 @@
       "name": "Gemini AI Lead Qualifier",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [780, 480]
+      "position": [780, 440]
     },
     {
       "parameters": {
@@ -108,7 +120,7 @@
       "name": "Parse Qualification JSON",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1060, 480]
+      "position": [1060, 440]
     },
     {
       "parameters": {
@@ -141,7 +153,7 @@
       "name": "Log Lead to Google Sheets CRM",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
-      "position": [1460, 440]
+      "position": [1460, 420]
     },
     {
       "parameters": {
@@ -165,7 +177,7 @@
       "name": "Send WhatsApp Reply",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [1460, 660]
+      "position": [1460, 640]
     }
   ],
   "connections": {
