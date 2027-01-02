@@ -62,6 +62,8 @@ This free starter is **Workflow #1** from the **[n8n AI Automation Vault](https:
 
 **[Explore the Full Vault & Studio Bundle →](https://sefirah-digital-studio.noe-am.workers.dev)**
 
+*Prefer a managed visual automation platform instead of self-hosting n8n? Try [Make.com (free tier — partner link)](https://www.make.com/en/register?pc=noeships).*
+
 ---
 
 ## License
